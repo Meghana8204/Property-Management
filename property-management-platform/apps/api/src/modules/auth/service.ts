@@ -100,6 +100,15 @@ export class AuthService {
     token: string
   ) {
 
+    console.log(
+      `\n===============================================\n` +
+      `[DEV AUTH OTP CODE]\n` +
+      `Recipient: ${email}\n` +
+      `Purpose: ${purpose}\n` +
+      `2-Step OTP Code: ${token}\n` +
+      `===============================================\n`
+    );
+
     try {
 
       await this.mailer.send(
@@ -108,13 +117,17 @@ export class AuthService {
         token
       );
 
-    } catch {
+      console.log(`[AUTH MAIL] Email successfully delivered to ${email}`);
+
+    } catch (err) {
 
       console.error(
         JSON.stringify({
           level: 'error',
           event: 'auth.mail.delivery_failed',
-          purpose
+          purpose,
+          email,
+          error: err instanceof Error ? err.message : String(err)
         })
       );
 
