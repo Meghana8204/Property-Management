@@ -1,6 +1,7 @@
 import {createContext,useCallback,useContext,useEffect,useRef,useState,type ReactNode} from 'react';
 import type {AuthResult} from '@gpmp/shared-types';
 import {useQueryClient} from '@tanstack/react-query';
+import {ApiClientError} from '@gpmp/api-client';
 import {api} from './client';
 type SessionContext={session:AuthResult|null;loading:boolean;signIn:(email:string,password:string)=>Promise<void>;signOut:()=>Promise<void>;refresh:()=>Promise<void>};
 const Context=createContext<SessionContext|null>(null);
@@ -15,7 +16,11 @@ export function AuthProvider({children}:{children:ReactNode}){
  const query=useQueryClient();
  const refresh=useCallback(()=>{
   if(inFlight.current)return inFlight.current;
-  const run=locked(()=>api.refresh()).then(next=>{setSession(next);}).catch(e=>{setSession(null);query.clear();throw e;}).finally(()=>{inFlight.current=null;});
+  const run=locked(()=>api.refresh()).then(next=>{setSession(next);}).catch(e=>{
+   setSession(null);query.clear();
+   if(e instanceof ApiClientError && e.status===401)return;
+   throw e;
+  }).finally(()=>{inFlight.current=null;});
   inFlight.current=run;return run;
  },[query]);
  useEffect(()=>{void refresh().catch(()=>{}).finally(()=>setLoading(false));},[refresh]);
