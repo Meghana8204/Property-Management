@@ -70,7 +70,7 @@ const copy: Record<
 
   reset: [
     'Choose a new password',
-    'Use the token from your reset email.',
+    'Enter the 6-digit OTP code from your email and choose a new password.',
     'Reset password'
   ],
 
@@ -406,6 +406,28 @@ export function AuthPage(
 
       );
 
+      if (mode === 'forgot') {
+
+        setEmail('');
+
+        navigate('/reset-password', {
+
+          replace: true,
+
+          state: {
+
+            notice:
+
+              'Password reset code sent! Check your email inbox for your 6-digit OTP code and enter it below.'
+
+          }
+
+        });
+
+        return;
+
+      }
+
       if (mode === 'resend') {
 
         navigate('/verify-email', {
@@ -567,7 +589,7 @@ export function AuthPage(
 
                 ? '6-digit verification OTP code'
 
-                : '6-digit reset code'
+                : '6-digit reset OTP code'
 
               }
 
