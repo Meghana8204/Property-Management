@@ -358,13 +358,12 @@ export class MongoAccounts implements AccountStore {
           $gt: now
         },
 
-        disabled: false,
-
-        verified: true
+        disabled: false
       },
       {
         $set: {
-          passwordHash
+          passwordHash,
+          verified: true
         },
 
         $inc: {
