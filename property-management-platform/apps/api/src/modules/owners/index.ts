@@ -1,8 +1,10 @@
-// Domain boundary only. No routes, permissions or persistence are registered yet.
-export const moduleDefinition = {
-  "id": 14,
-  "slug": "owners",
-  "name": "Owners",
-  "responsibility": "Owner profiles and ownership relations",
-  "status": "planned"
-} as const;
+import { OwnerRepository } from './repositories/owner.repository.js';
+import { OwnerService } from './services/owner.service.js';
+import { OwnerController } from './controllers/owner.controller.js';
+import { ownerRouter } from './routes/owner.routes.js';
+
+const ownerRepo = new OwnerRepository();
+const ownerService = new OwnerService(ownerRepo);
+const ownerController = new OwnerController(ownerService);
+
+export { ownerRouter, ownerController, ownerService, ownerRepo };
