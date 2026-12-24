@@ -76,7 +76,7 @@ const copy: Record<
 
   resend: [
     'Verify your account',
-    'Request a new verification link.',
+    'Request a new verification code.',
     'Resend verification'
   ]
 
@@ -283,7 +283,7 @@ export function AuthPage(
 
           ' Check your email inbox and spam folder. ' +
 
-          'Open the verification link to activate your account.'
+          'Enter the 2-step verification OTP code to activate your account.'
 
         );
 
@@ -431,7 +431,7 @@ export function AuthPage(
 
           'enter the password you selected during registration. ' +
 
-          'If the verification link expired, request a new link.'
+          'If the verification code expired, request a new code.'
 
         );
 
@@ -816,7 +816,7 @@ export function AuthPage(
 
             <Link to="/resend-verification">
 
-              Request another verification link
+              Request another verification code
 
             </Link>
 
