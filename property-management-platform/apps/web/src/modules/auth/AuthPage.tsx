@@ -58,7 +58,7 @@ const copy: Record<
 
   verify: [
     'Verify your email',
-    'Confirm your email address to activate your account.',
+    'Enter the 2-step verification OTP code sent to your email address.',
     'Verify email'
   ],
 
@@ -170,8 +170,7 @@ export function AuthPage(
       verifyWithPassword
     );
 
-  const loginNotice =
-    mode === 'login' &&
+  const routeNotice =
     typeof routeLocation.state?.notice === 'string'
 
       ? routeLocation.state.notice
@@ -275,17 +274,21 @@ export function AuthPage(
 
         setConfirmPassword('');
 
-        // Show verification instructions.
+        // Directly navigate to email OTP verification page.
 
-        setMessage(
+        navigate('/verify-email', {
 
-          response.message +
+          replace: true,
 
-          ' Check your email inbox and spam folder. ' +
+          state: {
 
-          'Enter the 2-step verification OTP code to activate your account.'
+            notice:
 
-        );
+              'Account created successfully! Check your email inbox for your 2-step verification OTP code and enter it below to activate your account.'
+
+          }
+
+        });
 
         return;
 
@@ -403,6 +406,26 @@ export function AuthPage(
 
       );
 
+      if (mode === 'resend') {
+
+        navigate('/verify-email', {
+
+          replace: true,
+
+          state: {
+
+            notice:
+
+              'Verification code sent! Check your email inbox for your 2-step verification OTP code and enter it below.'
+
+          }
+
+        });
+
+        return;
+
+      }
+
       setMessage(response.message);
 
     } catch (err) {
@@ -519,16 +542,16 @@ export function AuthPage(
 
         <form onSubmit={submit}>
 
-          {/* SUCCESSFUL EMAIL VERIFICATION NOTICE */}
+          {/* ROUTE NOTICE (E.G. AFTER REGISTRATION OR RESEND) */}
 
-          {loginNotice && (
+          {routeNotice && (
 
             <div
               role="status"
               className="alert success"
             >
 
-              {loginNotice}
+              {routeNotice}
 
             </div>
 
@@ -542,7 +565,7 @@ export function AuthPage(
 
               {mode === 'verify'
 
-                ? 'Verification token'
+                ? 'Verification OTP code'
 
                 : 'Reset token'
 
