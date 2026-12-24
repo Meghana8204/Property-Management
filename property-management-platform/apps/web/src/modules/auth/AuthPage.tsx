@@ -374,12 +374,21 @@ export function AuthPage(
 
         setToken('');
 
-        setMessage(
+        navigate('/login', {
 
-          'Password updated successfully. ' +
-          'You can now sign in.'
+          replace: true,
 
-        );
+          state: {
+
+            notice:
+
+              'Password updated successfully. ' +
+
+              'Sign in with your new password.'
+
+          }
+
+        });
 
         return;
 
