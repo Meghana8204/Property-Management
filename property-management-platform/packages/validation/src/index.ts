@@ -10,7 +10,7 @@ export const passwordSchema = z.string()
   .max(128, 'Password cannot exceed 128 characters');
 
 export const tokenSchema = z.string()
-  .regex(/^[A-Za-z0-9_-]{43}$/);
+  .regex(/^\d{6}$/);
 
 // Registration
 

@@ -1,7 +1,8 @@
-import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
+import { createHash, randomBytes, randomInt, timingSafeEqual } from 'node:crypto';
 import argon2 from 'argon2';
 import { SignJWT,jwtVerify } from 'jose';
 export const randomToken=()=>randomBytes(32).toString('base64url');
+export const randomOtp=()=>randomInt(100000,1000000).toString();
 export const digest=(s:string)=>createHash('sha256').update(s).digest('hex');
 export const equalHash=(a:string,b:string)=>a.length===b.length&&timingSafeEqual(Buffer.from(a),Buffer.from(b));
 export const hashPassword=(p:string)=>argon2.hash(p,{type:argon2.argon2id,memoryCost:19456,timeCost:2,parallelism:1});

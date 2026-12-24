@@ -23,8 +23,8 @@ export const passwordSchema = z.string()
 
 export const tokenSchema = z.string()
   .regex(
-    /^[A-Za-z0-9_-]{43}$/,
-    'Invalid verification or reset token'
+    /^\d{6}$/,
+    'Invalid 6-digit verification or reset code'
   );
 
 // ------------------------------------------------

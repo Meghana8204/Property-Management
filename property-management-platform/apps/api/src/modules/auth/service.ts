@@ -14,6 +14,7 @@ import {
   digest,
   equalHash,
   randomToken,
+  randomOtp,
   hashPassword,
   verifyPassword,
   TokenCodec
@@ -67,7 +68,7 @@ export class AuthService {
 
   private challenge(purpose: Purpose) {
 
-    const token = randomToken();
+    const token = randomOtp();
 
     const expiresInMinutes =
       purpose === 'verify' ? 24 * 60 : 15;

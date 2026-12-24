@@ -565,9 +565,9 @@ export function AuthPage(
 
               {mode === 'verify'
 
-                ? 'Verification OTP code'
+                ? '6-digit verification OTP code'
 
-                : 'Reset token'
+                : '6-digit reset code'
 
               }
 
@@ -575,12 +575,20 @@ export function AuthPage(
 
                 type="text"
 
-                autoComplete="off"
+                inputMode="numeric"
+
+                pattern="[0-9]*"
+
+                maxLength={6}
+
+                autoComplete="one-time-code"
+
+                placeholder="123456"
 
                 value={token}
 
                 onChange={event =>
-                  setToken(event.target.value)
+                  setToken(event.target.value.replace(/\D/g, '').slice(0, 6))
                 }
 
                 required
