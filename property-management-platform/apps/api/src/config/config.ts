@@ -5,9 +5,15 @@ const schema=z.object({
  MONGODB_URI:z.string().min(1), WEB_ORIGIN:z.url(), PUBLIC_WEB_URL:z.url(),
  JWT_SECRET:z.string().min(43), JWT_ISSUER:z.string().min(1).default('gpmp-api'),
  JWT_AUDIENCE:z.string().min(1).default('gpmp-web'),
- SMTP_HOST:z.string().min(1), SMTP_PORT:z.coerce.number().int().positive(),
- SMTP_SECURE:z.enum(['true','false']).default('false'), SMTP_USER:z.string().optional(),
- SMTP_PASSWORD:z.string().optional(), MAIL_FROM:z.string().min(1),
+ SMTP_HOST:z.string().optional().default('smtp-relay.brevo.com'),
+ SMTP_PORT:z.coerce.number().int().positive().optional().default(587),
+ SMTP_SECURE:z.enum(['true','false']).optional().default('false'),
+ SMTP_USER:z.string().optional(),
+ SMTP_PASSWORD:z.string().optional(),
+ MAIL_FROM:z.string().optional().default('harshavardhandevang@gmail.com'),
+ BREVO_API_KEY:z.string().optional(),
+ BREVO_SENDER_EMAIL:z.string().optional(),
+ BREVO_SENDER_NAME:z.string().optional(),
  TRUST_PROXY_HOPS:z.coerce.number().int().nonnegative().default(0),
 });
 export type Config=z.infer<typeof schema>;
@@ -19,7 +25,5 @@ export function readConfig(env:NodeJS.ProcessEnv):Config {
   if(cfg.NODE_ENV==='production' && url.protocol!=='https:') throw Error('Production requires HTTPS');
  }
  if(Buffer.byteLength(cfg.JWT_SECRET,'utf8')<43) throw Error('JWT secret is too short');
- if(Boolean(cfg.SMTP_USER)!==Boolean(cfg.SMTP_PASSWORD)) throw Error('SMTP authentication configuration incomplete');
- if(cfg.NODE_ENV==='production'&&!cfg.SMTP_USER) throw Error('Configure authenticated SMTP for production');
  return cfg;
 }

@@ -3,17 +3,6 @@ import type {Config} from '../../config/config.js';
 import type {Mailer,Purpose} from './contracts.js';
 
 export function smtpMailer(config:Config):Mailer{
- const transporter=nodemailer.createTransport({
-  host:config.SMTP_HOST,
-  port:config.SMTP_PORT,
-  secure:config.SMTP_SECURE==='true',
-  requireTLS:config.NODE_ENV==='production'&&config.SMTP_SECURE==='false',
-  auth:config.SMTP_USER?{user:config.SMTP_USER,pass:config.SMTP_PASSWORD}:undefined,
-  connectionTimeout:10000,
-  greetingTimeout:10000,
-  socketTimeout:15000
- });
-
  return {
   async send(email:string,purpose:Purpose,token:string){
    const isVerify = purpose === 'verify';
@@ -145,13 +134,45 @@ export function smtpMailer(config:Config):Mailer{
       </html>
     `;
 
-   await transporter.sendMail({
-    from:config.MAIL_FROM,
-    to:email,
-    subject,
-    text,
-    html
-   });
+   if (config.BREVO_API_KEY) {
+    const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+     method: 'POST',
+     headers: {
+      'api-key': config.BREVO_API_KEY,
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+     },
+     body: JSON.stringify({
+      sender: {
+       name: config.BREVO_SENDER_NAME || 'GPMP Property Management',
+       email: config.BREVO_SENDER_EMAIL || 'harshavardhandevang@gmail.com'
+      },
+      to: [{ email }],
+      subject,
+      htmlContent: html,
+      textContent: text
+     })
+    });
+
+    if (!res.ok) {
+     const errData = await res.text();
+     throw new Error(`Brevo API error (${res.status}): ${errData}`);
+    }
+   } else {
+    const transporter = nodemailer.createTransport({
+     host: config.SMTP_HOST,
+     port: config.SMTP_PORT,
+     secure: config.SMTP_SECURE === 'true',
+     auth: config.SMTP_USER ? { user: config.SMTP_USER, pass: config.SMTP_PASSWORD } : undefined
+    });
+    await transporter.sendMail({
+     from: config.MAIL_FROM,
+     to: email,
+     subject,
+     text,
+     html
+    });
+   }
   }
  };
 }
