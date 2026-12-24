@@ -1,0 +1,2 @@
+# MongoDB
+Local single-node replica set provided by compose.yaml. Only Auth models (users and auth_sessions) are implemented; indexes are created by API startup. Candidate collections in collection-catalog.json are planning documentation, not migrations. Do not create dummy schemas for financial, property, tenancy or approval domains before field-level design. Add versioned migrations here when the Users module starts, and test a restore before launch. MongoDB Atlas deployment/region is an open decision.

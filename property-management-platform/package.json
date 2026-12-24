@@ -1,0 +1,26 @@
+{
+  "name": "property-management-platform",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "setup": "node scripts/setup-env.mjs",
+    "dev": "pnpm build:packages && turbo run dev --parallel",
+    "dev:api": "pnpm --filter @gpmp/api dev",
+    "dev:web": "pnpm build:packages && pnpm --filter @gpmp/web dev",
+    "dev:worker": "pnpm --filter @gpmp/worker dev",
+    "build:packages": "pnpm --filter \"./packages/**\" -r build",
+    "build": "turbo run build",
+    "typecheck": "pnpm build:packages && turbo run typecheck",
+    "test": "pnpm build:packages && turbo run test",
+    "check": "pnpm typecheck && pnpm test && pnpm build",
+    "worker:smoke": "pnpm --filter @gpmp/worker smoke"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.0",
+    "typescript": "^5.9.3"
+  }
+}

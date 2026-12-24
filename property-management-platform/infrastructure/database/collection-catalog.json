@@ -1,0 +1,149 @@
+{
+  "status": "Planning reference; only users and auth_sessions models are implemented. No automatic creation of unfinished collections.",
+  "modules": [
+    {
+      "module": "auth",
+      "proposedCollections": "users, auth_sessions"
+    },
+    {
+      "module": "users",
+      "proposedCollections": "users"
+    },
+    {
+      "module": "roles-permissions",
+      "proposedCollections": "roles, permissions"
+    },
+    {
+      "module": "organizations",
+      "proposedCollections": "organizations, memberships"
+    },
+    {
+      "module": "properties",
+      "proposedCollections": "properties, property_documents"
+    },
+    {
+      "module": "units",
+      "proposedCollections": "units, occupancy_reservations"
+    },
+    {
+      "module": "listings",
+      "proposedCollections": "listings"
+    },
+    {
+      "module": "media",
+      "proposedCollections": "media"
+    },
+    {
+      "module": "search",
+      "proposedCollections": "saved_searches, favourites, enquiries, viewing_appointments"
+    },
+    {
+      "module": "applications",
+      "proposedCollections": "applications"
+    },
+    {
+      "module": "screening",
+      "proposedCollections": "screening_records"
+    },
+    {
+      "module": "leases",
+      "proposedCollections": "leases, lease_documents"
+    },
+    {
+      "module": "tenants",
+      "proposedCollections": "tenants"
+    },
+    {
+      "module": "owners",
+      "proposedCollections": "owners"
+    },
+    {
+      "module": "property-managers",
+      "proposedCollections": "property_manager_profiles (proposed)"
+    },
+    {
+      "module": "vendors",
+      "proposedCollections": "vendors"
+    },
+    {
+      "module": "maintenance",
+      "proposedCollections": "work_orders, maintenance_assignments, maintenance_quotes, maintenance_invoices"
+    },
+    {
+      "module": "inspections",
+      "proposedCollections": "inspections"
+    },
+    {
+      "module": "support",
+      "proposedCollections": "tickets"
+    },
+    {
+      "module": "complaints",
+      "proposedCollections": "complaints"
+    },
+    {
+      "module": "escalations",
+      "proposedCollections": "escalations"
+    },
+    {
+      "module": "communication",
+      "proposedCollections": "conversations, messages"
+    },
+    {
+      "module": "notifications",
+      "proposedCollections": "notifications"
+    },
+    {
+      "module": "finance",
+      "proposedCollections": "ledger_entries, reconciliation_batches, owner_statements, payouts"
+    },
+    {
+      "module": "invoices",
+      "proposedCollections": "invoices"
+    },
+    {
+      "module": "payments",
+      "proposedCollections": "payments"
+    },
+    {
+      "module": "deposits",
+      "proposedCollections": "deposits"
+    },
+    {
+      "module": "expenses",
+      "proposedCollections": "expenses"
+    },
+    {
+      "module": "refunds",
+      "proposedCollections": "refunds"
+    },
+    {
+      "module": "reviews",
+      "proposedCollections": "reviews"
+    },
+    {
+      "module": "reports",
+      "proposedCollections": "report projections (proposed)"
+    },
+    {
+      "module": "analytics",
+      "proposedCollections": "analytics projections (proposed)"
+    },
+    {
+      "module": "administration",
+      "proposedCollections": "system_settings, regional_policy_versions"
+    },
+    {
+      "module": "audit",
+      "proposedCollections": "audit_logs"
+    },
+    {
+      "module": "integrations",
+      "proposedCollections": "webhook_events, integration_logs"
+    }
+  ],
+  "futureInfrastructure": [
+    "outbox_events",
+    "processed_events"
+  ]
+}
